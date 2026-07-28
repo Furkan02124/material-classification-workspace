@@ -8,8 +8,6 @@ This project was developed as part of the Siemens Frontend Engineering Assignmen
 
 ## Screenshots
 
-> *(Add screenshots before submission.)*
-
 | Dashboard | Projects |
 |----------|----------|
 | ![](docs/dashboard.png) | ![](docs/projects.png) |
@@ -265,7 +263,7 @@ Covered user workflows include:
 # Installation
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Furkan02124/material-classification-workspace.git
 
 cd material-classification-workspace
 
@@ -309,7 +307,7 @@ npm run test:run
 # End-to-End Tests
 
 ```bash
-npx playwright test
+npm run test:e2e
 ```
 
 ---
@@ -328,6 +326,7 @@ Potential future enhancements include:
 
 ---
 
-# License
+## License
 
-Created for the Siemens Frontend Engineering Assignment.
+This project was created exclusively for the Siemens Frontend Engineering
+Assignment. It is not currently distributed under an open-source license.

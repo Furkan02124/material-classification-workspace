@@ -43,7 +43,7 @@ export function WorkspaceStatus({
       className="workspace-status"
       aria-label={t("workspace.statusLabel")}
     >
-      <div className="workspace-status__summary">
+      <div className="workspace-status-summary">
         <span>
           {t("workspace.status.material", {
             count: totalMaterials,
@@ -59,7 +59,7 @@ export function WorkspaceStatus({
         )}
       </div>
 
-      <div className="workspace-status__save" role="status" aria-live="polite">
+      <div className="workspace-status-save" role="status" aria-live="polite">
         <IxPill
           variant={saveVariant as "success" | "critical" | "info" | "warning"}
         >

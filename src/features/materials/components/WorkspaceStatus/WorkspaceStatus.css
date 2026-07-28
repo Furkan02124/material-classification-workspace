@@ -7,8 +7,8 @@
   width: 100%;
 }
 
-.workspace-status__summary,
-.workspace-status__save {
+.workspace-status-summary,
+.workspace-status-save {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

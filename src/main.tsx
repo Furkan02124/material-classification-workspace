@@ -6,11 +6,11 @@ import { IxApplicationContext } from "@siemens/ix-react";
 import "./i18n/i18n";
 import "./index.css";
 
-async function enableMockServiceWorker(): Promise<void> {
-  if (import.meta.env.DEV) {
-    const { worker } = await import("./mocks/browser");
-    await worker.start({ onUnhandledRequest: "bypass" });
-  }
+async function enableMockServiceWorker() {
+  const { worker } = await import("./mocks/browser");
+  return worker.start({
+    onUnhandledRequest: "bypass",
+  });
 }
 
 const root = document.getElementById("root");

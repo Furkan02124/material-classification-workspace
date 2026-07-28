@@ -20,7 +20,7 @@ export function HistoryResultsToolbar({
       className="history-results-toolbar"
       aria-label={t("history.title")}
     >
-      <p className="history-results-toolbar__count" aria-live="polite">
+      <p className="history-results-toolbar-count" aria-live="polite">
         {t("history.resultCount", {
           count: entries.length,
         })}

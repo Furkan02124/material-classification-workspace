@@ -84,6 +84,13 @@ Examples include:
 
 ---
 
+# Rejected AI Suggestions
+
+- Rejected editing TanStack Query cache directly because editable drafts needed separate lifecycle management.
+- Rejected AG Grid implementation-dependent E2E selectors because they produced brittle tests.
+
+---
+
 # Responsible AI Usage
 
 AI was used as a productivity and learning tool rather than a replacement for engineering judgment.
