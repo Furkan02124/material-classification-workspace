@@ -1,5 +1,6 @@
 import { IxPill, IxProgressIndicator } from "@siemens/ix-react";
 import type { DashboardSummary } from "../../types/DashboardData";
+import { useTranslation } from "react-i18next";
 import "./ClassificationProgress.css";
 
 interface ClassificationProgressProps {
@@ -9,6 +10,7 @@ interface ClassificationProgressProps {
 export function ClassificationProgress({
   summary,
 }: ClassificationProgressProps) {
+  const { t } = useTranslation();
   const remainingMaterials =
     summary.totalMaterials - summary.classifiedMaterials;
 
@@ -17,11 +19,11 @@ export function ClassificationProgress({
       <header className="classification-progress-header">
         <div>
           <h2 className="classification-progress-title">
-            Overall classification progress
+            {t("dashboard.progress.title")}
           </h2>
 
           <p className="classification-progress-description">
-            Progress across all available factory projects
+            {t("dashboard.progress.description")}
           </p>
         </div>
 
@@ -37,32 +39,32 @@ export function ClassificationProgress({
       <div className="classification-progress-numbers">
         <div>
           <strong>{summary.classifiedMaterials}</strong>
-          <span>Classified</span>
+          <span>{t("dashboard.progress.classified")}</span>
         </div>
 
         <div>
           <strong>{remainingMaterials}</strong>
-          <span>Remaining</span>
+          <span>{t("dashboard.progress.remaining")}</span>
         </div>
 
         <div>
           <strong>{summary.totalMaterials}</strong>
-          <span>Total materials</span>
+          <span>{t("dashboard.progress.totalMaterials")}</span>
         </div>
       </div>
 
       <footer className="classification-progress-footer">
         <IxPill variant="info">
-          {summary.projectsWithDrafts}{" "}
-          {summary.projectsWithDrafts === 1 ? "saved draft" : "saved drafts"}
+          {t("dashboard.progress.savedDraft", {
+            count: summary.projectsWithDrafts,
+          })}
         </IxPill>
 
         {summary.validationErrors > 0 && (
           <IxPill variant="warning">
-            {summary.validationErrors}{" "}
-            {summary.validationErrors === 1
-              ? "validation error"
-              : "validation errors"}
+            {t("dashboard.progress.validationError", {
+              count: summary.validationErrors,
+            })}
           </IxPill>
         )}
       </footer>

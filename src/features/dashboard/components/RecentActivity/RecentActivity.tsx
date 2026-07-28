@@ -11,16 +11,18 @@ interface RecentActivityProps {
 
 export function RecentActivity({ entries }: RecentActivityProps) {
   const navigate = useNavigate();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <section className="recent-activity dashboard-panel">
       <header className="recent-activity-header">
         <div>
-          <h2 className="recent-activity-title">Recent confirmations</h2>
+          <h2 className="recent-activity-title">
+            {t("dashboard.recent.title")}
+          </h2>
 
           <p className="recent-activity-subtitle">
-            Latest completed classification activity
+            {t("dashboard.recent.description")}
           </p>
         </div>
 
@@ -43,9 +45,10 @@ export function RecentActivity({ entries }: RecentActivityProps) {
                 <strong>{entry.projectName}</strong>
 
                 <span>
-                  {entry.materialCount}{" "}
-                  {entry.materialCount === 1 ? "material" : "materials"}{" "}
-                  confirmed by {entry.confirmedBy}
+                  {t("dashboard.recent.confirmed", {
+                    count: entry.materialCount,
+                    name: entry.confirmedBy,
+                  })}
                 </span>
 
                 <time dateTime={entry.confirmedAt}>
@@ -61,7 +64,7 @@ export function RecentActivity({ entries }: RecentActivityProps) {
       )}
 
       <IxButton variant="secondary" onClick={() => navigate("/history")}>
-        View classification history
+        {t("dashboard.recent.viewHistory")}
       </IxButton>
     </section>
   );

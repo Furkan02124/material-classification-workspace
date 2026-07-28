@@ -12,16 +12,23 @@ export const en = {
 
     common: {
       retry: "Retry",
+      genericError: "Something went wrong",
       clearFilters: "Clear filters",
       loading: "Loading...",
       viewAllProjects: "View all projects",
+    },
+
+    notFound: {
+      title: "Page not found",
+      description: "The requested page could not be found.",
+      back: "Return to overview",
     },
 
     dashboard: {
       title: "Overview",
       description:
         "Monitor classification progress and continue work on active factory projects.",
-
+      overviewLabel: "Classification overview",
       findProject: "Find a project",
 
       kpis: {
@@ -163,6 +170,7 @@ export const en = {
     workspace: {
       title: "Material classification",
       description: "{{projectId}} · {{factory}}, {{country}}",
+      statusLabel: "Classification status",
 
       states: {
         loading: "Loading material workspace...",

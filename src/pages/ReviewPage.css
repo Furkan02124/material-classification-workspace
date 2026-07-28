@@ -1,0 +1,17 @@
+.review-page-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  width: 100%;
+  padding-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .review-page-actions {
+    flex-direction: column-reverse;
+  }
+
+  .review-page-actions ix-button {
+    width: 100%;
+  }
+}

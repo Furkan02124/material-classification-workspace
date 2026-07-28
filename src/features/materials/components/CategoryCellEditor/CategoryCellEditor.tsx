@@ -1,32 +1,15 @@
 import { useEffect, useRef } from "react";
 import type { CustomCellEditorProps } from "ag-grid-react";
 import type { Material, MaterialCategory } from "../../../../shared/models";
+import { useTranslation } from "react-i18next";
 import "./CategoryCellEditor.css";
 
-const categoryOptions: Array<{
-  value: MaterialCategory;
-  label: string;
-}> = [
-  {
-    value: "mechanical",
-    label: "Mechanical",
-  },
-  {
-    value: "electrical",
-    label: "Electrical",
-  },
-  {
-    value: "automation",
-    label: "Automation",
-  },
-  {
-    value: "safety",
-    label: "Safety",
-  },
-  {
-    value: "other",
-    label: "Other",
-  },
+const categoryOptions: MaterialCategory[] = [
+  "mechanical",
+  "electrical",
+  "automation",
+  "safety",
+  "other",
 ];
 
 type CategoryCellEditorProps = CustomCellEditorProps<
@@ -40,6 +23,15 @@ export function CategoryCellEditor({
   stopEditing,
 }: CategoryCellEditorProps) {
   const selectRef = useRef<HTMLSelectElement>(null);
+  const { t } = useTranslation();
+
+  const labels: Record<MaterialCategory, string> = {
+    mechanical: t("materials.categories.mechanical"),
+    electrical: t("materials.categories.electrical"),
+    automation: t("materials.categories.automation"),
+    safety: t("materials.categories.safety"),
+    other: t("materials.categories.other"),
+  };
 
   useEffect(() => {
     selectRef.current?.focus();
@@ -50,10 +42,6 @@ export function CategoryCellEditor({
 
     onValueChange(nextValue);
 
-    /*
-     * Commit the value immediately after selection.
-     * This makes both keyboard usage and E2E testing reliable.
-     */
     stopEditing();
   }
 
@@ -61,19 +49,19 @@ export function CategoryCellEditor({
     <select
       ref={selectRef}
       className="category-cell-editor"
-      aria-label="Material category"
+      aria-label={t("materials.table.category")}
       data-testid="material-category-editor"
       value={value ?? ""}
       onChange={handleChange}
       onBlur={() => stopEditing()}
     >
       <option value="" disabled>
-        Select category
+        {t("materials.categories.notAssigned")}
       </option>
 
       {categoryOptions.map((category) => (
-        <option key={category.value} value={category.value}>
-          {category.label}
+        <option key={category} value={category}>
+          {labels[category]}
         </option>
       ))}
     </select>

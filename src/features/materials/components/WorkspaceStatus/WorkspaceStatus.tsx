@@ -39,7 +39,10 @@ export function WorkspaceStatus({
   }
 
   return (
-    <section className="workspace-status" aria-label="Classification status">
+    <section
+      className="workspace-status"
+      aria-label={t("workspace.statusLabel")}
+    >
       <div className="workspace-status__summary">
         <span>
           {t("workspace.status.material", {

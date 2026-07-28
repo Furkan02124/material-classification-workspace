@@ -8,6 +8,7 @@ import { iconArrowRight, iconWarning, iconPlay } from "@siemens/ix-icons/icons";
 import { useNavigate } from "react-router-dom";
 import type { Project } from "../../../../shared/models";
 import "./AttentionProjects.css";
+import { useTranslation } from "react-i18next";
 
 interface AttentionProjectsProps {
   projects: Project[];
@@ -25,6 +26,7 @@ function getProgress(project: Project): number {
 
 export function AttentionProjects({ projects }: AttentionProjectsProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <section
@@ -37,22 +39,22 @@ export function AttentionProjects({ projects }: AttentionProjectsProps) {
             id="attention-projects-title"
             className="attention-projects-title"
           >
-            Projects requiring attention
+            {t("dashboard.attention.title")}
           </h2>
 
           <p className="attention-projects-description">
-            Continue drafts and resolve outstanding validation issues.
+            {t("dashboard.attention.description")}
           </p>
         </div>
 
         <IxButton variant="secondary" onClick={() => navigate("/projects")}>
-          View all projects
+          {t("common.viewAllProjects")}
         </IxButton>
       </header>
 
       {projects.length === 0 ? (
         <p className="attention-projects-empty">
-          No projects currently require attention.
+          {t("dashboard.attention.noProjects")}
         </p>
       ) : (
         <div className="attention-projects-list">
@@ -81,40 +83,43 @@ export function AttentionProjects({ projects }: AttentionProjectsProps) {
 
                 <div className="attention-projects-progress">
                   <div className="attention-projects-progress-header">
-                    <span>Classification progress</span>
+                    {t("dashboard.attention.classificationProgress")}
                     <strong>{progress}%</strong>
                   </div>
 
                   <IxProgressIndicator value={progress} />
 
                   <span className="attention-projects-progress-detail">
-                    {project.classifiedMaterials} of {project.totalMaterials}{" "}
-                    materials
+                    {t("dashboard.kpis.materialProgress", {
+                      classified: project.classifiedMaterials,
+                      total: project.totalMaterials,
+                    })}
                   </span>
                 </div>
 
                 <div className="attention-projects-status">
                   {project.validationErrors > 0 && (
                     <IxPill variant="warning">
-                      {project.validationErrors}{" "}
-                      {project.validationErrors === 1
-                        ? "validation error"
-                        : "validation errors"}
+                      {t("dashboard.progress.validationError", {
+                        count: project.validationErrors,
+                      })}
                     </IxPill>
                   )}
 
                   {project.hasDraft && (
-                    <IxPill variant="info">Draft available</IxPill>
+                    <IxPill variant="info">
+                      {t("dashboard.attention.draftAvailable")}
+                    </IxPill>
                   )}
                 </div>
 
                 <IxButton
                   variant="tertiary"
                   icon={iconArrowRight}
-                  aria-label={`Continue classification for ${project.name}`}
+                  aria-label={`${t("dashboard.attention.continue")} ${project.name}`}
                   onClick={() => navigate(`/projects/${project.id}/classify`)}
                 >
-                  Continue
+                  {t("dashboard.attention.continue")}
                 </IxButton>
               </article>
             );

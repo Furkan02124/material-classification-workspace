@@ -59,7 +59,6 @@ export function ProjectsPage() {
         </p>
       )}
 
-      <p>Projects search goes here.</p>
       {projectsQuery.isPending && (
         <LoadingState message={t("projects.states.loading")} />
       )}

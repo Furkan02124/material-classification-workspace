@@ -1,6 +1,7 @@
 .material-table {
   width: 100%;
-  height: 38rem;
+  height: min(38rem, calc(100vh - 18rem));
+  min-height: 26rem;
   min-width: 0;
 }
 
@@ -12,8 +13,7 @@
   cursor: pointer;
 }
 
-.material-table
-  .material-table-editable-cell:hover {
+.material-table .material-table-editable-cell:hover {
   text-decoration: underline;
   text-decoration-style: dotted;
   text-underline-offset: 0.25rem;
@@ -32,8 +32,7 @@
 }
 
 .material-table .material-table-row--invalid {
-  box-shadow: inset 0.25rem 0 0
-    var(--theme-color-alarm, currentColor);
+  box-shadow: inset 0.25rem 0 0 var(--theme-color-alarm, currentColor);
 }
 
 .material-table .material-table-row--classified {

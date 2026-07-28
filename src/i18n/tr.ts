@@ -12,6 +12,7 @@ export const tr = {
 
     common: {
       retry: "Tekrar dene",
+      genericError: "Bir şeyler ters gitti",
       clearFilters: "Filtreleri temizle",
       loading: "Yükleniyor...",
       viewAllProjects: "Tüm projeleri görüntüle",
@@ -21,7 +22,7 @@ export const tr = {
       title: "Genel Bakış",
       description:
         "Sınıflandırma ilerlemesini izleyin ve aktif fabrika projelerine devam edin.",
-
+      overviewLabel: "Sınıflandırma özeti",
       findProject: "Proje bul",
 
       kpis: {
@@ -163,6 +164,7 @@ export const tr = {
     workspace: {
       title: "Malzeme sınıflandırma",
       description: "{{projectId}} · {{factory}}, {{country}}",
+      statusLabel: "Sınıflandırma durumu",
 
       states: {
         loading: "Malzeme çalışma alanı yükleniyor...",
@@ -193,27 +195,37 @@ export const tr = {
         resolveErrors: "İncelemeden önce tüm doğrulama hatalarını çözün.",
       },
     },
+    notFound: {
+      title: "Sayfa bulunamadı",
+      description: "İstenen sayfa bulunamadı.",
+      back: "Genel bakışa dön",
+    },
     review: {
-      title: "Review classification",
-      description_one: "Review {{count}} material before confirmation.",
-      description_other: "Review {{count}} materials before confirmation.",
+      title: "Sınıflandırmayı incele",
 
-      noProject: "No project was selected.",
-      back: "Back to classification",
-      confirm: "Confirm classification",
-      confirming: "Confirming…",
+      description_one: "Onaylamadan önce {{count}} malzemeyi inceleyin.",
+
+      description_other: "Onaylamadan önce {{count}} malzemeyi inceleyin.",
+
+      noProject: "Proje seçilmedi.",
+      back: "Sınıflandırmaya dön",
+      confirm: "Sınıflandırmayı onayla",
+      confirming: "Onaylanıyor…",
 
       modal: {
-        title: "Confirm classification",
+        title: "Sınıflandırmayı onayla",
+
         message_one:
-          "You are about to confirm {{count}} material. Confirmed materials will become read-only and be added to classification history.",
+          "{{count}} malzemeyi onaylamak üzeresiniz. Onaylanan malzemeler salt okunur olacak ve sınıflandırma geçmişine eklenecektir.",
+
         message_other:
-          "You are about to confirm {{count}} materials. Confirmed materials will become read-only and be added to classification history.",
-        confirm: "Confirm classification",
-        cancel: "Cancel",
+          "{{count}} malzemeyi onaylamak üzeresiniz. Onaylanan malzemeler salt okunur olacak ve sınıflandırma geçmişine eklenecektir.",
+
+        confirm: "Sınıflandırmayı onayla",
+        cancel: "İptal",
       },
 
-      error: "The classification could not be confirmed.",
+      error: "Sınıflandırma onaylanamadı.",
     },
     history: {
       title: "Sınıflandırma geçmişi",

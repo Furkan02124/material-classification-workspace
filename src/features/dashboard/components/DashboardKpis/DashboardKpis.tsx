@@ -60,7 +60,10 @@ export function DashboardKpis({ summary }: DashboardKpisProps) {
   ];
 
   return (
-    <section className="dashboard-kpis" aria-label="Classification overview">
+    <section
+      className="dashboard-kpis"
+      aria-label={t("dashboard.overviewLabel")}
+    >
       {items.map((item) => (
         <article
           key={item.label}

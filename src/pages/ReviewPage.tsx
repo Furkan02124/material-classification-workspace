@@ -9,6 +9,9 @@ import { PageContainer } from "../shared/components/PageContainer/PageContainer"
 import { PageHeader } from "../shared/components/PageHeader/PageHeader";
 import { ErrorState } from "../shared/components/ErrorState/ErrorState";
 import { useTranslation } from "react-i18next";
+import "./ReviewPage.css";
+
+const MOCK_CURRENT_USER = "Demo User";
 
 export function ReviewPage() {
   const { t } = useTranslation();
@@ -50,7 +53,7 @@ export function ReviewPage() {
       {
         projectId: currentProjectId,
         materialIds: reviewMaterials.map((material) => material.id),
-        confirmedBy: "Demo User",
+        confirmedBy: MOCK_CURRENT_USER,
       },
       {
         onSuccess: () => {
@@ -93,7 +96,7 @@ export function ReviewPage() {
         onMaterialChange={() => {}}
       />
 
-      <div>
+      <div className="review-page-actions">
         <IxButton
           variant="secondary"
           onClick={() => navigate(`/projects/${currentProjectId}/classify`)}
