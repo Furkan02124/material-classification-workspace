@@ -54,7 +54,7 @@ export function AppLayout() {
         <IxMenuItem
           icon={iconGlobe}
           onClick={() => void toggleLanguage()}
-          label={i18n.resolvedLanguage === "tr" ? "English" : "Türkçe"}
+          label={i18n.resolvedLanguage === "tr" ? "Türkçe" : "English"}
         />
       </IxMenu>
 

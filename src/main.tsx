@@ -6,28 +6,31 @@ import { IxApplicationContext } from "@siemens/ix-react";
 import "./i18n/i18n";
 import "./index.css";
 
-async function enableMockServiceWorker() {
+async function enableMockServiceWorker(): Promise<void> {
   const { worker } = await import("./mocks/browser");
-  return worker.start({
+  await worker.start({
     onUnhandledRequest: "bypass",
+    serviceWorker: {
+      url: "/mockServiceWorker.js",
+    },
   });
 }
 
-const root = document.getElementById("root");
-if (!root) throw new Error("Failed to find the root element");
+async function bootstrap(): Promise<void> {
+  await enableMockServiceWorker();
 
-enableMockServiceWorker()
-  .then(() => {
-    createRoot(root).render(
-      <StrictMode>
-        <IxApplicationContext>
-          <AppProviders>
-            <App />
-          </AppProviders>
-        </IxApplicationContext>
-      </StrictMode>,
-    );
-  })
-  .catch((error: unknown) => {
-    console.error("Failed to enable mock API:", error);
-  });
+  const root = document.getElementById("root");
+  if (!root) throw new Error("Failed to find the root element");
+
+  createRoot(root).render(
+    <StrictMode>
+      <IxApplicationContext>
+        <AppProviders>
+          <App />
+        </AppProviders>
+      </IxApplicationContext>
+    </StrictMode>,
+  );
+}
+
+void bootstrap();
