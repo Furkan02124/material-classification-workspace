@@ -1,0 +1,43 @@
+import type { Project } from "../../shared/models";
+
+export const projects: Project[] = [
+  {
+    id: "PRJ-001",
+    name: "Berlin Factory Expansion",
+    factory: "Berlin Plant",
+    country: "Germany",
+    status: "active",
+    totalMaterials: 120,
+    classifiedMaterials: 78,
+    validationErrors: 3,
+    hasDraft: true,
+    createdAt: "2026-06-01T08:00:00.000Z",
+    updatedAt: "2026-07-25T14:30:00.000Z",
+  },
+  {
+    id: "PRJ-002",
+    name: "Ankara Packaging Line",
+    factory: "Ankara Plant",
+    country: "Türkiye",
+    status: "not-started",
+    totalMaterials: 86,
+    classifiedMaterials: 0,
+    validationErrors: 0,
+    hasDraft: false,
+    createdAt: "2026-07-10T09:15:00.000Z",
+    updatedAt: "2026-07-20T11:00:00.000Z",
+  },
+  {
+    id: "PRJ-003",
+    name: "Munich Electrical Upgrade",
+    factory: "Munich Plant",
+    country: "Germany",
+    status: "completed",
+    totalMaterials: 64,
+    classifiedMaterials: 64,
+    validationErrors: 0,
+    hasDraft: false,
+    createdAt: "2026-04-12T07:45:00.000Z",
+    updatedAt: "2026-07-18T16:20:00.000Z",
+  },
+];

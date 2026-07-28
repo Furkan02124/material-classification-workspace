@@ -1,0 +1,27 @@
+.history-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(14rem, 1fr)
+    minmax(14rem, 1fr)
+    auto;
+  align-items: end;
+  gap: 1rem;
+
+  width: 100%;
+}
+
+.history-filters-field {
+  min-width: 0;
+}
+
+.history-filters-actions {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+}
+
+@media (max-width: 768px) {
+  .history-filters {
+    grid-template-columns: 1fr;
+  }
+}
